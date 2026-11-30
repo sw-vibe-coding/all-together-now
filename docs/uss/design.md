@@ -79,7 +79,7 @@ option.
 - is never saved to `agents.toml`
 
 The command is arbitrary, e.g. `ssh -t hive nvtop`, `btop` or `htop`. This is
-how devctl's `devctl monitor HOST TOOL` presents real TUIs (FR-HOST-8). It also
+one way devctl's `devctl monitor HOST TOOL --via atn` presents real TUIs. The default for monitors is iTerm2 on Macs and Xfce Terminal on the Arch desktops, so this is an alternative presentation, not the main path. It also
 satisfies FR-AGT-7: no automatic Ctrl-C on anything that isn't an agent.
 
 ## A7 — Bind address and token *(security hardening)*
@@ -87,6 +87,7 @@ satisfies FR-AGT-7: no automatic Ctrl-C on anything that isn't an agent.
 - `ATN_BIND`: default `0.0.0.0` for back-compat. Docs recommend `127.0.0.1` or the tailnet IP.
 - `ATN_TOKEN`: when set, every `/api/*` request needs `Authorization: Bearer`, and CORS narrows from permissive to same-origin plus `ATN_CORS_ORIGINS`. The static UI receives the token through a `?token=` bootstrap that is stored in sessionStorage.
 - `atn-cli` reads `ATN_TOKEN`.
+- Optional TLS: `ATN_TLS_CERT` / `ATN_TLS_KEY` (rustls). The fleet uses LAN mutual TLS with a private CA, and devctl can issue ATN's server certificate (`devctl hosts enroll`).
 - **Rationale:** today anyone on the LAN can send input to the agents' PTYs. devctl will reach ATN from other machines, so this lands before M4.
 
 ## A8 — Autosave

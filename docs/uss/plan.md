@@ -14,7 +14,7 @@ docs updated (`docs/usage.md`, `docs/atn-cli.md`, `docs/status.md`).
 |---|---|---|---|---|---|
 | 1 | `agent-uid-and-version` | A1, A9 | axum-sse-server | uid in config, spec and API; `.atn/server-id`; `GET /api/version` | Round-trip test: uid survives save and reload; old agents.toml loads |
 | 2 | `ui-deep-links` | A3 | yew-component* | Hash router in static UI (`#agent=`, `view=solo`) | Playwright smoke: open `/#agent=alice&view=solo` and alice is focused |
-| 3 | `bind-and-token` | A7 | axum-sse-server | `ATN_BIND`, `ATN_TOKEN`, CORS tightening, atn-cli support | 401 without the token; existing tests pass with no token set |
+| 3 | `bind-and-token` | A7 | axum-sse-server | `ATN_BIND`, `ATN_TOKEN`, optional `ATN_TLS_CERT`/`KEY`, CORS tightening, atn-cli support | 401 without the token; existing tests pass with no token set |
 | 4 | `detach-mode` | A5 | rust-pty-integration | `?mode=detach`, CLI and UI option | Integration test with fake ssh: detach does not send `kill-session` |
 | 5 | `utility-ptys` | A6 | rust-pty-integration | `kind = utility`, watchdog/markers off, auto-remove, hidden from graph | Test: a utility PTY never gets Ctrl-C from the watchdog |
 | 6 | `state-events-and-summary` | A4, A2 | axum-sse-server | `/api/agents/events` with cause; summary view | SSE test sees `running → awaiting_human_input` with `cause=marker` |
